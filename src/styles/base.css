@@ -1,0 +1,266 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: var(--signal);
+  color: var(--void);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bone);
+  color: var(--void);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Never clip text or descenders */
+h1,
+h2,
+h3,
+h4,
+p,
+span,
+a,
+button,
+li {
+  overflow: visible;
+}
+
+h1,
+h2,
+.font-mono-head {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: var(--fs-display);
+  overflow-wrap: break-word;
+}
+
+h2 {
+  font-size: var(--fs-title);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus rings (keyboard only; suppress mouse click blue flash) */
+:focus {
+  outline: none;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.panel-dark :focus-visible,
+.panel-carbon :focus-visible {
+  outline-color: var(--signal);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  background: var(--void);
+  color: var(--bone);
+  border: 1px solid var(--signal);
+  border-radius: var(--radius-btn);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buttons (flat only, >= 44px touch target) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-btn);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: var(--fs-small);
+}
+
+.btn-primary-dark {
+  background-color: var(--signal);
+  color: var(--void);
+  border-color: var(--signal);
+  font-weight: 600;
+}
+
+.btn-primary-dark:hover,
+.btn-primary-dark:focus-visible {
+  background-color: var(--bone);
+  border-color: var(--bone);
+  color: var(--void);
+}
+
+.btn-secondary-dark {
+  background-color: transparent;
+  color: var(--bone);
+  border-color: var(--line-dark);
+}
+
+.btn-secondary-dark:hover,
+.btn-secondary-dark:focus-visible {
+  border-color: var(--signal);
+  color: var(--bone);
+}
+
+.btn-primary-light {
+  background-color: var(--void);
+  color: var(--bone);
+  border-color: var(--void);
+  font-weight: 600;
+}
+
+.btn-primary-light:hover,
+.btn-primary-light:focus-visible {
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: var(--void);
+}
+
+.btn-secondary-light {
+  background-color: transparent;
+  color: var(--void);
+  border-color: var(--line-light);
+}
+
+.btn-secondary-light:hover,
+.btn-secondary-light:focus-visible {
+  border-color: var(--void);
+  background-color: var(--card);
+}
+
+.btn-signal-light {
+  background-color: var(--signal);
+  color: var(--void);
+  border-color: var(--signal);
+  font-weight: 600;
+}
+
+.btn-signal-light:hover,
+.btn-signal-light:focus-visible {
+  background-color: var(--void);
+  border-color: var(--void);
+  color: var(--bone);
+}

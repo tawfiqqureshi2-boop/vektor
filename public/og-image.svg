@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <rect width="1200" height="630" fill="#E9E7E0"/>
+  <rect x="36" y="36" width="1128" height="558" rx="14" fill="#0B0C0D"/>
+  <rect x="820" y="36" width="344" height="558" fill="#151719"/>
+  <line x1="820" y1="36" x2="820" y2="594" stroke="#E9E7E0" stroke-opacity="0.14" stroke-width="2"/>
+  <line x1="820" y1="222" x2="1164" y2="222" stroke="#E9E7E0" stroke-opacity="0.14" stroke-width="2"/>
+  <line x1="820" y1="408" x2="1164" y2="408" stroke="#E9E7E0" stroke-opacity="0.14" stroke-width="2"/>
+  <circle cx="992" cy="315" r="108" stroke="#E9E7E0" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="4 8"/>
+  <circle cx="992" cy="315" r="72" stroke="#FF5A1F" stroke-width="3"/>
+  <rect x="984" y="307" width="16" height="16" rx="2" fill="#FF5A1F"/>
+  <path d="M96 108L114 142H122L140 108" stroke="#E9E7E0" stroke-width="4" stroke-linecap="square"/>
+  <rect x="112" y="110" width="12" height="12" rx="2" fill="#FF5A1F"/>
+  <text x="96" y="270" fill="#E9E7E0" font-family="monospace" font-size="52">Automate the routine</text>
+  <text x="96" y="336" fill="#E9E7E0" font-family="monospace" font-size="52">work across your tools.</text>
+  <text x="96" y="408" fill="#E9E7E0" fill-opacity="0.68" font-family="sans-serif" font-size="24">Product and operations automation · Vektor</text>
+  <rect x="96" y="458" width="210" height="56" rx="8" fill="#FF5A1F"/>
+  <text x="142" y="494" fill="#0B0C0D" font-family="sans-serif" font-weight="600" font-size="22">Start free</text>
+</svg>

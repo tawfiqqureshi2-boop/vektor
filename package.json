@@ -1,0 +1,21 @@
+{
+  "name": "vektor-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4180 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource/fragment-mono": "^5.1.0",
+    "@fontsource/hanken-grotesk": "^5.1.0",
+    "gsap": "^3.12.7",
+    "lenis": "^1.3.30",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

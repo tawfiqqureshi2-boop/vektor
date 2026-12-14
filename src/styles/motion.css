@@ -1,0 +1,161 @@
+/* Boot preloader, diagonal hero grid reveal, idle cell icon motion, unmasked entry states */
+
+.boot-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background-color: var(--void);
+  color: var(--bone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1), transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-boot-skip .boot-preloader,
+.boot-preloader.is-done {
+  opacity: 0;
+  transform: translateY(-18px);
+  pointer-events: none;
+}
+
+.js-boot-skip .boot-preloader {
+  display: none;
+}
+
+.boot-box {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.boot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.boot-mark-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bootPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes bootPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.76); opacity: 0.7; }
+}
+
+.boot-pct {
+  font-family: var(--font-mono);
+  font-size: var(--fs-title);
+  line-height: 1.05;
+  color: var(--bone);
+}
+
+.boot-track {
+  width: 100%;
+  height: 3px;
+  background-color: var(--line-dark);
+  overflow: hidden;
+}
+
+.boot-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--signal);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.boot-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--muted-dark);
+}
+
+/* Hero cell diagonal stagger */
+.hero-ui-panel,
+.hero-3d-stage,
+.hero-ui-connectors {
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-boot-pending .hero-ui-panel,
+.is-boot-pending .hero-3d-stage,
+.is-boot-pending .hero-ui-connectors {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-preloader {
+    display: none;
+  }
+  .is-boot-pending .hero-ui-panel,
+  .is-boot-pending .hero-3d-stage,
+  .is-boot-pending .hero-ui-connectors {
+    opacity: 1;
+  }
+}
+
+/* Concentric Square Custom Cursor (fine pointer desktop only) */
+html.has-custom-cursor,
+html.has-custom-cursor body,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"],
+html.has-custom-cursor [tabindex] {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select {
+  cursor: text !important;
+}
+
+.vk-cursor-frame,
+.vk-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.18s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.vk-cursor-frame {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--signal);
+  background-color: transparent;
+}
+
+.vk-cursor-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--signal);
+}
+
+.vk-cursor-frame.is-visible,
+.vk-cursor-dot.is-visible {
+  opacity: 1;
+}
+
+.vk-cursor-frame.is-on-signal {
+  border-color: var(--void);
+}
+
+.vk-cursor-dot.is-on-signal {
+  background-color: var(--void);
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <title>Vektor</title>
+  <rect width="32" height="32" rx="7" fill="#0B0C0D"/>
+  <polygon points="6,8.5 9.2,8.5 16,20.3 22.8,8.5 26,8.5 17.6,23.5 14.4,23.5" fill="#E9E7E0"/>
+  <rect x="13" y="9" width="6" height="6" rx="1" fill="#FF5A1F"/>
+</svg>

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Vektor — Automate the routine work across your tools</title>
+    <meta
+      name="description"
+      content="An automation platform that connects your tools and runs routine work for product and operations teams. Start a free 14-day trial with no credit card."
+    />
+    <link rel="canonical" href="https://vektor.example/" />
+    <meta name="theme-color" content="#0B0C0D" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vektor — Automate the routine work across your tools" />
+    <meta
+      property="og:description"
+      content="Connect mail, issue trackers, spreadsheets, chat, and webhooks in one workspace. Inspect every step and replay failed runs."
+    />
+    <meta property="og:url" content="https://vektor.example/" />
+    <meta property="og:image" content="https://vektor.example/og-image.svg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vektor — Automate the routine work across your tools" />
+    <meta
+      name="twitter:description"
+      content="An automation platform that connects your tools and runs routine work for product and operations teams."
+    />
+    <meta name="twitter:image" content="https://vektor.example/og-image.svg" />
+
+    <!-- Preload primary fonts -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/fragment-mono-latin-400-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/hanken-grotesk-latin-400-normal.woff2"
+      crossorigin
+    />
+
+    <!-- Preloader state guard (skipped only under reduced motion) -->
+    <script>
+      (function () {
+        var skip = false;
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            skip = true;
+          }
+        } catch (e) {
+          skip = true;
+        }
+        if (skip) {
+          document.documentElement.classList.add('js-boot-skip');
+        } else {
+          document.documentElement.classList.add('is-boot-pending');
+        }
+      })();
+    </script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Vektor",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web, Linux, macOS, Windows",
+            "description": "An automation platform that connects your tools and runs routine work for product and operations teams.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does Vektor actually do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vektor connects the tools your product and operations teams already use—mail, issue trackers, spreadsheets, chat, and webhooks—and runs multi-step routine tasks on triggers or schedules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the 14-day free trial work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You get full access to Team plan features for 14 days when you create a workspace. At the end of the trial, choose a paid plan or drop cleanly to the Starter tier."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need a credit card to start?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Enter your email to start your trial workspace. Billing details are only requested if you decide to keep a paid plan after 14 days."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can we change plans or seat counts later?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You can add or remove seats or switch between monthly and annual billing directly in workspace settings. Changes prorate on your next invoice."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/layout.css" />
+    <link rel="stylesheet" href="/src/styles/sections.css" />
+    <link rel="stylesheet" href="/src/styles/mockups.css" />
+    <link rel="stylesheet" href="/src/styles/motion.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Boot preloader (skipped under reduced motion) -->
+    <div id="boot-preloader" class="boot-preloader" aria-hidden="true">
+      <div class="boot-box">
+        <div class="boot-top">
+          <svg class="boot-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="#151719" stroke="rgba(233,231,224,0.2)" />
+            <polygon points="6,8.5 9.2,8.5 16,20.3 22.8,8.5 26,8.5 17.6,23.5 14.4,23.5" fill="#E9E7E0" />
+            <rect class="boot-mark-node" x="13" y="9" width="6" height="6" rx="1" fill="#FF5A1F" />
+          </svg>
+          <span id="boot-pct" class="boot-pct tabular">00%</span>
+        </div>
+        <div class="boot-track"><div id="boot-bar" class="boot-bar"></div></div>
+        <div class="boot-meta">
+          <span>VEKTOR</span>
+          <span id="boot-status">SYNCING GRID</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header id="site-header" class="site-header" data-theme="dark">
+      <div class="header-bar">
+        <a href="#top" class="brand-link" aria-label="Vektor home">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="#0B0C0D" stroke="rgba(233,231,224,0.22)" />
+            <path d="M7 9L14.5 23H17.5L25 9" stroke="#E9E7E0" stroke-width="2.5" stroke-linecap="square" />
+            <rect x="13" y="10" width="6" height="6" rx="1" fill="#FF5A1F" />
+          </svg>
+          <span>Vektor</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#integrations">Integrations</a>
+          <a class="nav-link" href="#pricing">Pricing</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="nav-link header-login"
+            data-open-dialog="signup"
+            data-cta-loc="header_login"
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary-light btn-sm header-cta"
+            data-open-dialog="signup"
+            data-cta-loc="header_cta"
+          >
+            Start free
+          </button>
+          <button
+            type="button"
+            id="mobile-menu-open"
+            class="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+      <div class="mobile-drawer-head">
+        <span class="mono">Vektor</span>
+        <button type="button" id="mobile-menu-close" class="dialog-close" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+        <a class="mobile-drawer-link" href="#features">Features <span>01–04</span></a>
+        <a class="mobile-drawer-link" href="#integrations">Integrations <span>08</span></a>
+        <a class="mobile-drawer-link" href="#pricing">Pricing <span>Plans</span></a>
+        <a class="mobile-drawer-link" href="#faq">FAQ <span>08</span></a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button type="button" class="btn btn-primary-dark" data-open-dialog="signup" data-cta-loc="drawer_cta">
+          Start free
+        </button>
+        <button type="button" class="btn btn-secondary-dark" data-open-dialog="demo" data-cta-loc="drawer_demo">
+          Book a demo
+        </button>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <div id="top"></div>
+      <!-- 1. FULL-BLEED HERO (static in HTML for instant LCP and zero CLS) -->
+      <section id="hero" class="hero-bleed panel-dark" aria-labelledby="hero-heading">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <h1 id="hero-heading" data-hero-reveal>Automate the routine work across your tools.</h1>
+            <p class="hero-sub" data-hero-reveal>
+              Connect mail, issue trackers, spreadsheets, and webhooks so your product and operations teams ship without manual handoffs.
+            </p>
+            <div class="hero-actions" data-hero-reveal>
+              <button
+                type="button"
+                class="btn btn-primary-dark"
+                data-open-dialog="signup"
+                data-cta-loc="hero_primary"
+              >
+                Start free
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary-dark"
+                data-open-dialog="demo"
+                data-cta-loc="hero_secondary"
+              >
+                Book a demo
+              </button>
+            </div>
+            <p class="hero-trust" data-hero-reveal>Free 14-day trial. No credit card required.</p>
+          </div>
+
+          <div class="hero-visual-stage" aria-label="Product interface and automation core">
+            <!-- 3D WebGL Globe anchored on the right side -->
+            <div class="hero-3d-stage" data-grid-cell="0" aria-hidden="true">
+              <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>
+              <svg class="hero-3d-fallback" viewBox="0 0 240 240" fill="none" role="img" aria-label="Vektor 3D core schematic">
+                <defs>
+                  <radialGradient id="heroWarmFallback" cx="72%" cy="50%" r="48%">
+                    <stop offset="0%" stop-color="#FF742E" stop-opacity="0.34" />
+                    <stop offset="55%" stop-color="#FF5A1F" stop-opacity="0.12" />
+                    <stop offset="100%" stop-color="#0B0C0D" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="120" cy="120" r="110" fill="url(#heroWarmFallback)" />
+                <circle cx="120" cy="120" r="84" stroke="#E9E7E0" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="2 6" />
+                <ellipse cx="120" cy="120" rx="84" ry="32" transform="rotate(-24 120 120)" stroke="#FF5A1F" stroke-width="1.6" />
+                <ellipse cx="120" cy="120" rx="84" ry="38" transform="rotate(38 120 120)" stroke="#E9E7E0" stroke-opacity="0.55" stroke-width="1.2" />
+                <ellipse cx="120" cy="120" rx="36" ry="84" transform="rotate(14 120 120)" stroke="#FF5A1F" stroke-opacity="0.72" stroke-width="1.4" />
+                <circle cx="120" cy="120" r="5" fill="#FF5A1F" />
+                <circle cx="48" cy="152" r="3" fill="#FF5A1F" />
+                <circle cx="192" cy="88" r="3" fill="#FF5A1F" />
+                <circle cx="154" cy="48" r="2.5" fill="#E9E7E0" />
+              </svg>
+            </div>
+
+            <!-- Live SVG connectors joining floating UI panels and the globe -->
+            <svg id="hero-ui-connectors" class="hero-ui-connectors" aria-hidden="true">
+              <path data-conn="a-b" class="hero-conn-line" d="" />
+              <path data-conn="b-c" class="hero-conn-line" d="" />
+              <path data-conn="b-globe" class="hero-conn-line hero-conn-line-accent" d="" />
+              <circle data-dot="a-out" class="hero-conn-dot" r="3.5" cx="0" cy="0" />
+              <circle data-dot="b-in" class="hero-conn-dot hero-conn-dot-signal" r="3.5" cx="0" cy="0" />
+              <circle data-dot="b-out" class="hero-conn-dot hero-conn-dot-signal" r="3.5" cx="0" cy="0" />
+              <circle data-dot="c-in" class="hero-conn-dot" r="3.5" cx="0" cy="0" />
+              <circle data-dot="b-east" class="hero-conn-dot hero-conn-dot-signal" r="3.5" cx="0" cy="0" />
+              <circle data-dot="globe-in" class="hero-conn-dot hero-conn-dot-signal" r="4" cx="0" cy="0" />
+            </svg>
+
+            <!-- 3 Floating Translucent-Free 3D UI Panels -->
+            <div class="hero-ui-stack" data-hero-ui-stack>
+              <article
+                class="hero-ui-panel hero-ui-panel-a"
+                data-exploded-panel="a"
+                data-grid-cell="1"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Inspect Triggers panel"
+              >
+                <div class="hero-ui-head">
+                  <span class="mono">01 · TRIGGERS</span>
+                  <span class="hero-ui-tag">INGRESS</span>
+                </div>
+                <div class="hero-ui-rows">
+                  <div class="hero-ui-row">
+                    <span>Workspace Mail</span>
+                    <span class="hero-ui-status">LIVE</span>
+                  </div>
+                  <div class="hero-ui-row">
+                    <span>Signed Webhook</span>
+                    <span class="hero-ui-status">LIVE</span>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="hero-ui-panel hero-ui-panel-b"
+                data-exploded-panel="b"
+                data-grid-cell="2"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Inspect Pipeline panel"
+              >
+                <div class="hero-ui-head">
+                  <span class="mono">02 · PIPELINE</span>
+                  <span class="hero-ui-ok">200 OK</span>
+                </div>
+                <div class="hero-ui-steps">
+                  <span class="hero-ui-chip">PARSE</span>
+                  <span class="hero-ui-chip">LEDGER</span>
+                  <span class="hero-ui-chip">APPROVE</span>
+                </div>
+                <div class="hero-ui-foot">
+                  <span>invoice-triage-v4</span>
+                  <span class="mono">290ms</span>
+                </div>
+              </article>
+
+              <article
+                class="hero-ui-panel hero-ui-panel-c"
+                data-exploded-panel="c"
+                data-grid-cell="3"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Inspect Dispatch panel"
+              >
+                <div class="hero-ui-head">
+                  <span class="mono">03 · DISPATCH</span>
+                  <span class="hero-ui-badge">SYNCED</span>
+                </div>
+                <div class="hero-ui-rows">
+                  <div class="hero-ui-row">
+                    <span class="mono">run_8941</span>
+                    <span>#ops-payables</span>
+                  </div>
+                  <div class="hero-ui-row">
+                    <span>Ledger row 412</span>
+                    <span class="mono">14:54 UTC</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rounded panels shell below hero -->
+      <div class="site-shell">
+        <div id="sections-mount" class="page-stack"></div>
+      </div>
+    </main>
+
+    <!-- Mobile Sticky Bottom CTA Bar (appears after hero) -->
+    <div id="mobile-sticky-bar" class="mobile-sticky-bar" aria-hidden="true">
+      <span class="sticky-label">14-day free trial</span>
+      <button
+        type="button"
+        class="btn btn-primary-dark btn-sm"
+        data-open-dialog="signup"
+        data-cta-loc="mobile_sticky"
+      >
+        Start free
+      </button>
+    </div>
+
+    <!-- Signup Dialog -->
+    <div
+      id="dialog-signup"
+      class="dialog-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dialog-signup-title"
+      hidden
+    >
+      <div class="dialog-box">
+        <div class="dialog-head">
+          <div>
+            <h2 id="dialog-signup-title" class="dialog-title">Start your free trial</h2>
+          </div>
+          <button type="button" class="dialog-close" data-close-dialog aria-label="Close signup dialog">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+            </svg>
+          </button>
+        </div>
+        <p class="dialog-note">14 days of Team features, no credit card required. Enter your work email to receive a workspace sign-in link.</p>
+
+        <form id="signup-form" class="dialog-form" novalidate>
+          <div class="field-group">
+            <label for="signup-email" class="field-label">Work email</label>
+            <input
+              id="signup-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@company.com"
+              class="field-input"
+              required
+            />
+            <span id="signup-error" class="field-error" role="alert" hidden></span>
+          </div>
+          <button type="submit" class="btn btn-primary-light">Send trial link</button>
+        </form>
+
+        <div id="signup-success" class="dialog-success" hidden>
+          <strong class="mono">Check your inbox</strong>
+          <p class="dialog-note">
+            We prepared a trial link for <span id="signup-confirmed-email" class="mono"></span>. Placeholder mode: connect <code>SIGNUP_ENDPOINT</code> in <code>src/config.js</code> before launch.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book a Demo Dialog -->
+    <div
+      id="dialog-demo"
+      class="dialog-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dialog-demo-title"
+      hidden
+    >
+      <div class="dialog-box">
+        <div class="dialog-head">
+          <div>
+            <h2 id="dialog-demo-title" class="dialog-title">Book a live demo</h2>
+          </div>
+          <button type="button" class="dialog-close" data-close-dialog aria-label="Close demo dialog">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+            </svg>
+          </button>
+        </div>
+        <p class="dialog-note">Walk through your current tools and workflows with an engineer. We reply within one business day.</p>
+
+        <form id="demo-form" class="dialog-form" novalidate>
+          <div class="field-group">
+            <label for="demo-name" class="field-label">Full name</label>
+            <input id="demo-name" name="name" type="text" autocomplete="name" class="field-input" required />
+          </div>
+          <div class="field-group">
+            <label for="demo-email" class="field-label">Work email</label>
+            <input id="demo-email" name="email" type="email" autocomplete="email" class="field-input" required />
+          </div>
+          <div class="field-group">
+            <label for="demo-company" class="field-label">Company</label>
+            <input id="demo-company" name="company" type="text" autocomplete="organization" class="field-input" required />
+          </div>
+          <div class="field-group">
+            <label for="demo-message" class="field-label">What tools do you want to connect?</label>
+            <textarea id="demo-message" name="message" class="field-textarea" placeholder="Mail, issue tracker, spreadsheets..."></textarea>
+          </div>
+          <span id="demo-error" class="field-error" role="alert" hidden></span>
+          <button type="submit" class="btn btn-primary-light">Request demo</button>
+        </form>
+
+        <div id="demo-success" class="dialog-success" hidden>
+          <strong class="mono">Request recorded</strong>
+          <p class="dialog-note">
+            Thanks, <span id="demo-confirmed-name"></span>. Placeholder mode: connect <code>DEMO_ENDPOINT</code> in <code>src/config.js</code> before launch.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
