@@ -5,7 +5,7 @@
 export function initCustomCursor() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fineDesktopMq = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)');
-  if (reduced || !fineDesktopMq.matches) return;
+  if (reduced) return;
 
   const frame = document.createElement('div');
   frame.className = 'vk-cursor-frame';
@@ -17,7 +17,6 @@ export function initCustomCursor() {
 
   document.body.append(frame, dot);
 
-  let enabled = false;
   let visible = false;
   let mx = -100;
   let my = -100;
@@ -39,12 +38,6 @@ export function initCustomCursor() {
   const SIGNAL_SEL =
     '.btn-primary-dark, .btn-signal-light, .integration-chip.is-active, .orbit-node-btn.is-active, .role-filter-btn[aria-pressed="true"], .hero-ui-badge';
 
-  const enableCursor = () => {
-    if (enabled) return;
-    enabled = true;
-    document.documentElement.classList.add('has-custom-cursor');
-  };
-
   const setVisible = (next) => {
     if (visible === next) return;
     visible = next;
@@ -55,6 +48,15 @@ export function initCustomCursor() {
       rafId = requestAnimationFrame(render);
     }
   };
+
+  const setCursorActive = (active) => {
+    document.documentElement.classList.toggle('has-custom-cursor', active);
+    if (!active) {
+      setVisible(false);
+    }
+  };
+
+  setCursorActive(fineDesktopMq.matches);
 
   const updateContext = (target) => {
     if (!(target instanceof Element)) return;
@@ -102,10 +104,10 @@ export function initCustomCursor() {
     'pointermove',
     (e) => {
       if (e.pointerType === 'touch' || !fineDesktopMq.matches) {
-        setVisible(false);
+        setCursorActive(false);
         return;
       }
-      enableCursor();
+      setCursorActive(true);
       if (!visible) {
         dx = e.clientX;
         dy = e.clientY;
@@ -123,7 +125,8 @@ export function initCustomCursor() {
   );
 
   window.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || !fineDesktopMq.matches) return;
+    setCursorActive(true);
     isDown = true;
     updateContext(e.target);
   });
@@ -136,10 +139,7 @@ export function initCustomCursor() {
   window.addEventListener('blur', () => setVisible(false));
   if (typeof fineDesktopMq.addEventListener === 'function') {
     fineDesktopMq.addEventListener('change', () => {
-      if (!fineDesktopMq.matches) {
-        setVisible(false);
-        document.documentElement.classList.remove('has-custom-cursor');
-      }
+      setCursorActive(fineDesktopMq.matches);
     });
   }
 }

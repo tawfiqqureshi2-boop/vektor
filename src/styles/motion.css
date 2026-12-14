@@ -107,18 +107,20 @@
 
 /* Concentric Square Custom Cursor (fine pointer desktop only) */
 html.has-custom-cursor,
-html.has-custom-cursor body,
-html.has-custom-cursor a,
-html.has-custom-cursor button,
-html.has-custom-cursor [role="button"],
-html.has-custom-cursor [tabindex] {
+html.has-custom-cursor *,
+html.has-custom-cursor *::before,
+html.has-custom-cursor *::after {
   cursor: none !important;
+  cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=") 0 0, none !important;
 }
 
 html.has-custom-cursor input,
-html.has-custom-cursor textarea,
-html.has-custom-cursor select {
+html.has-custom-cursor textarea {
   cursor: text !important;
+}
+
+html.has-custom-cursor select {
+  cursor: auto !important;
 }
 
 .vk-cursor-frame,
